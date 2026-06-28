@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>reporte_rendered</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href=".\print.css" />
+</head>
+<body>
+<h1 id="laboratorio-6">Laboratorio 6</h1>
+<p><strong>Universidad de Costa Rica</strong><br />
+<strong>Escuela de Ciencias de la Computación en
+Informática</strong><br />
+<strong>CI-0127 Bases de datos | G02</strong><br />
+<strong>2026 | I</strong><br />
+<strong>Jeshua Kantrell Reyes Camona | C06447</strong></p>
+<h2 id="paso-1">Paso 1</h2>
+<p>Se crea la base de datos.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">DATABASE</span> c06447;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> c06447;</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_1.png" alt="ss 1" />
+<figcaption aria-hidden="true">ss 1</figcaption>
+</figure>
+<h2 id="paso-2">Paso 2</h2>
+<p>Se crean las tablas correspondientes.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> Jugador (</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">Id</span> UNIQUEIDENTIFIER <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> NEWID(),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    Nombre <span class="dt">VARCHAR</span>(<span class="dv">30</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    Apellido <span class="dt">VARCHAR</span>(<span class="dv">30</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    FechaNacimiento <span class="dt">DATE</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    Estatura <span class="dt">DECIMAL</span>(<span class="dv">3</span>, <span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    Nacionalidad <span class="dt">VARCHAR</span>(<span class="dv">30</span>) <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> EstadisticasPorJugador (</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    IdJugador UNIQUEIDENTIFIER,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    Ano <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    PartidosJugados TINYINT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    PartidosGanados TINYINT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    TorneosJugados TINYINT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    TorneosGanados TINYINT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    PuntosAcumulados <span class="dt">SMALLINT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (IdJugador, Ano),</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (IdJugador) <span class="kw">REFERENCES</span> Jugador(<span class="kw">Id</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_2.png" alt="ss 2" />
+<figcaption aria-hidden="true">ss 2</figcaption>
+</figure>
+<h2 id="paso-3">Paso 3</h2>
+<p>Se hace la inserción de nuevos jugadores y sus estadísticas.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> TRY</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span>;</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">DECLARE</span> @j1 UNIQUEIDENTIFIER;</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">DECLARE</span> @j2 UNIQUEIDENTIFIER;</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">DECLARE</span> @j3 UNIQUEIDENTIFIER;</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">DECLARE</span> @JugadoresInsertados <span class="kw">TABLE</span> (</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="kw">Id</span> UNIQUEIDENTIFIER,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        Nombre <span class="dt">VARCHAR</span>(<span class="dv">30</span>),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        Apellido <span class="dt">VARCHAR</span>(<span class="dv">30</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    );</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INSERT</span> <span class="kw">INTO</span> Jugador (Nombre, Apellido, FechaNacimiento, Estatura, Nacionalidad)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    OUTPUT INSERTED.<span class="kw">Id</span>, INSERTED.Nombre, INSERTED.Apellido</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INTO</span> @JugadoresInsertados (<span class="kw">Id</span>, Nombre, Apellido)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">VALUES</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&#39;Cristiano&#39;</span>, <span class="st">&#39;Ronaldo&#39;</span>, <span class="st">&#39;1985-02-06&#39;</span>, <span class="fl">1.87</span>, <span class="st">&#39;Portugal&#39;</span>),</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&#39;Leonel&#39;</span>, <span class="st">&#39;Messi&#39;</span>, <span class="st">&#39;1987-06-24&#39;</span>, <span class="fl">1.70</span>, <span class="st">&#39;Argentina&#39;</span>),</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&#39;Kylian&#39;</span>, <span class="st">&#39;Mbappe&#39;</span>, <span class="st">&#39;1998-12-20&#39;</span>, <span class="fl">1.78</span>, <span class="st">&#39;Francia&#39;</span>);</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> @j1 <span class="op">=</span> <span class="kw">Id</span> <span class="kw">FROM</span> @JugadoresInsertados <span class="kw">WHERE</span> Nombre <span class="op">=</span> <span class="st">&#39;Cristiano&#39;</span> <span class="kw">AND</span> Apellido <span class="op">=</span> <span class="st">&#39;Ronaldo&#39;</span>;</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> @j2 <span class="op">=</span> <span class="kw">Id</span> <span class="kw">FROM</span> @JugadoresInsertados <span class="kw">WHERE</span> Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span> <span class="kw">AND</span> Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span>;</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> @j3 <span class="op">=</span> <span class="kw">Id</span> <span class="kw">FROM</span> @JugadoresInsertados <span class="kw">WHERE</span> Nombre <span class="op">=</span> <span class="st">&#39;Kylian&#39;</span> <span class="kw">AND</span> Apellido <span class="op">=</span> <span class="st">&#39;Mbappe&#39;</span>;</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INSERT</span> <span class="kw">INTO</span> EstadisticasPorJugador <span class="kw">VALUES</span>(@j1, <span class="dv">2022</span>, <span class="dv">30</span>,<span class="dv">14</span>,<span class="dv">9</span>,<span class="dv">3</span>,<span class="dv">8500</span>);</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INSERT</span> <span class="kw">INTO</span> EstadisticasPorJugador <span class="kw">VALUES</span>(@j2, <span class="dv">2022</span>, <span class="dv">35</span>,<span class="dv">13</span>,<span class="dv">9</span>,<span class="dv">3</span>,<span class="dv">8000</span>);</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INSERT</span> <span class="kw">INTO</span> EstadisticasPorJugador <span class="kw">VALUES</span>(@j3, <span class="dv">2022</span>, <span class="dv">33</span>,<span class="dv">16</span>,<span class="dv">10</span>,<span class="dv">4</span>,<span class="dv">8700</span>);</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INSERT</span> <span class="kw">INTO</span> EstadisticasPorJugador <span class="kw">VALUES</span>(@j1, <span class="dv">2023</span>, <span class="dv">50</span>,<span class="dv">40</span>,<span class="dv">10</span>,<span class="dv">7</span>,<span class="dv">8500</span>);</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INSERT</span> <span class="kw">INTO</span> EstadisticasPorJugador <span class="kw">VALUES</span>(@j2, <span class="dv">2023</span>, <span class="dv">45</span>,<span class="dv">41</span>,<span class="dv">8</span>,<span class="dv">7</span>,<span class="dv">8000</span>);</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INSERT</span> <span class="kw">INTO</span> EstadisticasPorJugador <span class="kw">VALUES</span>(@j3, <span class="dv">2023</span>, <span class="dv">50</span>,<span class="dv">48</span>,<span class="dv">10</span>,<span class="dv">9</span>,<span class="dv">8700</span>);</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span>;</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="cf">END</span> TRY</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> CATCH</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ROLLBACK</span> <span class="kw">TRANSACTION</span>;</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    THROW;</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="cf">END</span> CATCH;</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_3.png" alt="ss 3" />
+<figcaption aria-hidden="true">ss 3</figcaption>
+</figure>
+<h2 id="paso-4">Paso 4</h2>
+<p>Se corrobora si el nivel de aislamiento SNAPSHOT está habilitado en
+esta base de datos.</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> <span class="kw">master</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> IS_READ_COMMITTED_SNAPSHOT_ON <span class="kw">FROM</span> SYS. DATABASES <span class="kw">WHERE</span> NAME<span class="op">=</span> <span class="st">&#39;c06447&#39;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> c06447</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_4.png" alt="ss 4" />
+<figcaption aria-hidden="true">ss 4</figcaption>
+</figure>
+<h2 id="paso-5">Paso 5</h2>
+<p>La sentencia anterior devolvió 0. Por lo que no hace falta tomar
+acción.</p>
+<h2 id="paso-6">Paso 6</h2>
+<h3 id="escenario-1-nivel-de-aislamiento-read-uncommitted">Escenario 1:
+Nivel de aislamiento read uncommitted</h3>
+<p>Se abren dos sesiones diferentes, A y B, en la base de datos. <img
+src="ss/ss_6-1.png" alt="ss 6-1" /></p>
+<h4 id="paso-6.1.1">Paso 6.1.1</h4>
+<p>Paso seguido, se ejecuta el siguiente script en la pestaña A:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> [c06447];   <span class="co">--.1</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;      <span class="co">--.2</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> <span class="kw">TRANSACTION</span> <span class="kw">ISOLATION</span> <span class="kw">LEVEL</span> <span class="kw">READ</span> UNCOMMITTED;       <span class="co">--.3</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t1;       <span class="co">--.4</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>PRINT @@TRANCOUNT</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">sum</span>(PartidosJugados) <span class="kw">FROM</span> EstadisticasPorJugador; <span class="co">--.5</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-2.png" alt="ss 6-2" />
+<figcaption aria-hidden="true">ss 6-2</figcaption>
+</figure>
+<h5 id="explicación">Explicación</h5>
+<ul>
+<li><p><code>SET implicit_transactions OFF;</code> Establece la conexión
+actual en modo auto-commit; lo que significa que cada sentencia se
+vuelve su propia transacción, mientras no haya un
+<code>BEGIN TRANSACTION</code> explícito.</p></li>
+<li><p><code>SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;</code>
+Establece las transacciones de la conexión en el nivel de aislamiento
+<code>READ UNCOMMITTED</code>. Esto permite a las transacciones leer
+registros modificados por otras transacciones, aunque dichas
+transacciones no hayan hecho <code>COMMIT</code>.</p></li>
+<li><p><code>PRINT @@TRANCOUNT</code> imprime el valor <code>1</code>.
+Esta variable muestra en qué nivel de anidamiento se encuentra la
+transacción actual. <code>0</code> indica que no se está en ninguna
+transacción. Valores <code>1+</code> indican una transacción activa en
+<code>n</code> niveles de profundidad.</p></li>
+</ul>
+<h4 id="paso-6.1.2">Paso 6.1.2</h4>
+<p>Luego se ejecuta el siguiente script en la pestaña B:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> [c06447];                   <span class="co">--.1</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;  <span class="co">--.2</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t2;           <span class="co">--.3</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>PRINT @@TRANCOUNT</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> sys.sysprocesses <span class="kw">WHERE</span> open_tran <span class="op">=</span> <span class="dv">1</span>;     <span class="co">--.4</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span>                                                  <span class="co">--.5</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    PartidosJugados <span class="op">=</span> PartidosJugados <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    PartidosJugados <span class="op">&gt;=</span><span class="dv">50</span>;</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-3.png" alt="ss 6-3" />
+<figcaption aria-hidden="true">ss 6-3</figcaption>
+</figure>
+<h5 id="explicación-1">Explicación</h5>
+<ul>
+<li><p><code>PRINT @@TRANCOUNT</code> en este caso muestra
+<code>1</code>. A pesar de que la transacción <code>t1</code> sigue
+abierta, <code>t2</code> no se anida porque está en una sesión
+separada.</p></li>
+<li><p><code>SELECT * FROM sys.sysprocesses WHERE open_tran = 1;</code>
+Devuelve en cada fila una sesión cuyo <code>open_tran</code> es igual a
+<code>1</code>, es decir, sesiones en un nivel de transacción
+<code>1</code>. La consulta devolvió dos filas, cada una corresponde a
+las sesiones abiertas en las pestañas A y B.
+<code>sys.sysprocesses</code> devuelve las siguientes columnas:</p>
+<ul>
+<li><code>spid</code>: id de la sesión o proceso.</li>
+<li><code>loginame</code>: el nombre del dueño de la sesión.</li>
+<li><code>hostname</code>: máquina dueña de la sesión.</li>
+<li><code>program_name</code>: aplicación que abrió la sesión.</li>
+<li><code>dbid</code>: id de la base de datos.</li>
+<li><code>status</code>: el estado de la sesión. Por ejemplo,
+<code>running</code>, <code>runnable</code>, o
+<code>sleeping</code>.</li>
+<li><code>cmd</code>: comando ejecutándose.</li>
+<li><code>blocked</code>: id de otra sesión que bloquea esta
+sesión.</li>
+<li><code>last_batch</code>: último instante en que la sesión ejecutó
+trabajo.</li>
+<li><code>open_tran</code>: nivel de profundidad de transacciones
+activas.</li>
+<li><code>waitresource</code>: recurso que la sesión está esperando
+adquirir.</li>
+<li><code>lastwaittype</code>: tipo de espera más reciente experimentado
+por la sesión.</li>
+<li>entre otros.</li>
+</ul></li>
+<li><p><code>SELECT sum(PartidosJugados) FROM EstadisticasPorJugador;</code>
+actualizó dos columnas en la tabla <code>EstadisticasPorJugador</code>,
+aumentando en uno el valor de <code>PartidosJugados</code> cuando este
+ya era <code>&gt;=50</code>.</p></li>
+</ul>
+<h4 id="paso-6.1.3">Paso 6.1.3</h4>
+<p>Ahora al ejecutar el siguiente script desde la sesión A:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(PartidosJugados)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador;</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>Se pueden observar los cambios hechos desde la sesión B. El resultado
+es <code>245</code>. Los dos nuevos partidos jugados añadidos están
+presentes. <img src="ss/ss_6-4.png" alt="ss 6-4" /></p>
+<p>Este comportamiento es el esperado dado el nivel de aislamiento
+previamente establecido para la sesión A
+(<code>READ UNCOMMITTED</code>). Si la transacción <code>t2</code>, en
+la cual los nuevos dos juegos fueron añadidos, hace rollback, esta
+selección resultaría en datos falsos.</p>
+<h4 id="paso-6.1.4">Paso 6.1.4</h4>
+<p>El siguiente script, ejecutado en la sesión B, deshace la transacción
+<code>t2</code>.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ROLLBACK</span> <span class="kw">TRANSACTION</span> t2;</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-5.png" alt="ss 6-5" />
+<figcaption aria-hidden="true">ss 6-5</figcaption>
+</figure>
+<h4 id="paso-6.1.5">Paso 6.1.5</h4>
+<p>Ahora, al ejecutar nuevamente el siguiente script en A:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(PartidosJugados)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador;</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t1;</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>Una vez más se aprecia que el resultado es <code>243</code>. <img
+src="ss/ss_6-6.png" alt="ss 6-6" /></p>
+<p>Los cambios hechos en la transacción <code>t2</code> en la sesión B
+fueron revertidos.</p>
+<h3 id="escenario-2-nivel-de-aislamiento-read-committed">Escenario 2:
+Nivel de aislamiento read committed</h3>
+<h4 id="paso-6.2.1">Paso 6.2.1</h4>
+<p>Se ejecuta el siguiente script en la pestaña A:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> [c06447];   <span class="co">--.1</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;      <span class="co">--.2</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> <span class="kw">TRANSACTION</span> <span class="kw">ISOLATION</span> <span class="kw">LEVEL</span> <span class="kw">READ</span> <span class="kw">COMMITTED</span>;       <span class="co">--.3</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t1;       <span class="co">--.4</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>PRINT @@TRANCOUNT</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">sum</span>(PartidosJugados) <span class="kw">FROM</span> EstadisticasPorJugador; <span class="co">--.5</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-7.png" alt="ss 6-7" />
+<figcaption aria-hidden="true">ss 6-7</figcaption>
+</figure>
+<p>Este es casi idéntico al script en el paso 6.1.1, salvo que el nivel
+de aislamiento se estableció a <code>READ COMMITTED</code>.</p>
+<h4 id="paso-6.2.2">Paso 6.2.2</h4>
+<p>Luego se ejecuta el siguiente script en la pestaña B:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> [c06447];                   <span class="co">--.1</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;  <span class="co">--.2</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t2;           <span class="co">--.3</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>PRINT @@TRANCOUNT</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> sys.sysprocesses <span class="kw">WHERE</span> open_tran <span class="op">=</span> <span class="dv">1</span>;     <span class="co">--.4</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span>                                                  <span class="co">--.5</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    PartidosJugados <span class="op">=</span> PartidosJugados <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    PartidosJugados <span class="op">&gt;=</span><span class="dv">50</span>;</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-8.png" alt="ss 6-8" />
+<figcaption aria-hidden="true">ss 6-8</figcaption>
+</figure>
+<p>El resultado es <code>243</code>.</p>
+<h4 id="paso-6.2.3">Paso 6.2.3</h4>
+<p>Al ejecutar el siguiente script desde la sesión A:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(PartidosJugados)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador;</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>La consulta queda congelada. <img src="ss/ss_6-9.png"
+alt="ss 6-9" /></p>
+<p>Esto es comportamiento esperado, ya que en este escenario, se le
+definió un nivel de aislamiento <code>READ COMMITTED</code> a la sesión
+A. Como la transacción <code>t2</code> en la sesión B modificó
+<code>PartidosJugados</code>, la transacción <code>t1</code> en A queda
+colgada, esperando a que <code>t2</code> termine.</p>
+<h4 id="paso-6.2.4">Paso 6.2.4</h4>
+<p>El siguiente script, ejecutado en la sesión B, hace
+<code>COMMIT</code> en la transacción <code>t2</code>.</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> sys.sysprocesses <span class="kw">WHERE</span> open_tran <span class="op">=</span> <span class="dv">1</span>;</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t2;</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-10.png" alt="ss 6-10" />
+<figcaption aria-hidden="true">ss 6-10</figcaption>
+</figure>
+<p>E inmediatamente, <code>t1</code> en la sesión A se descuelga. <img
+src="ss/ss_6-11.png" alt="ss 6-11" /></p>
+<p>En este caso el resultado es <code>245</code>. Los cambios hechos por
+<code>t2</code> son devueltos solamente hasta que la transacción
+termine.</p>
+<p><code>sys.sysprocesses</code> sigue devolviendo dos filas, puesto que
+ambas sesiones tienen un nivel <code>1</code> de transacciones
+activas.</p>
+<p>Las columnas <code>waitresource</code> y <code>lastwaittype</code> en
+<code>sys.sysprocesses</code> nos dan datos interesantes.</p>
+<p><code>waitresource</code> para la sesión A identifica a un recurso
+correspondiente a los datos de la tabla <code>PartidosJugados</code>,
+mientras que B no se encuentra a la espera de ningún recurso.</p>
+<p><code>lastwaittype</code> tiene un valor de <code>LCK_M_S</code> para
+la sesión A, lo cual indica que se encontraba a la espera de un lock, el
+cual corresponde a la transacción <code>t2</code>, la cual retenía
+<code>PartidosJugados</code>.</p>
+<h4 id="paso-6.2.5">Paso 6.2.5</h4>
+<p>Finalmente se cierra la transacción en A.</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t1;</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-12.png" alt="ss 6-12" />
+<figcaption aria-hidden="true">ss 6-12</figcaption>
+</figure>
+<p><strong>¿Es este schedule equivalente a algún schedule serial de las
+transacciones t1 y t2?</strong></p>
+<p>No. Esto se debe a que, para que el schedule haya sido equivalente a
+uno serial, todas las ejecuciones de <code>t1</code> se debieron haber
+ejecutado una vez que <code>t2</code> terminara, o viceversa.</p>
+<p>Sin embargo, en este escenario, primero A declara una transacción y
+lee <code>PartidosJugados</code>, luego B declara otra y actualiza
+<code>PartidosJugados</code>, pero no se espera a que <code>t1</code>
+termine.</p>
+<h3 id="escenario-3-nivel-de-aislamiento-repeatable-read">Escenario 3:
+Nivel de aislamiento repeatable read</h3>
+<h4 id="paso-6.3.1">Paso 6.3.1</h4>
+<p>En la sesión A, se ejecuta:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> <span class="kw">TRANSACTION</span> <span class="kw">ISOLATION</span> <span class="kw">LEVEL</span> REPEATABLE <span class="kw">READ</span>;</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t5;</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> </span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(PartidosJugados)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador;</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-13.png" alt="ss 6-13" />
+<figcaption aria-hidden="true">ss 6-13</figcaption>
+</figure>
+<p>Este script desactiva las transacciones implícitas, establece el
+nivel de aislamiento a <code>REPEATABLE READ</code>, inicia una nueva
+transacción <code>t5</code>, y selecciona la cantidad total de
+<code>PartidosJugados</code> en <code>EstadisticasPorJugador</code>.</p>
+<h4 id="paso-6.3.2">Paso 6.3.2</h4>
+<p>En la sesión B, se ejecuta:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t6;</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="kw">DECLARE</span> @j1 UNIQUEIDENTIFIER;</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    @j1 <span class="op">=</span> <span class="kw">Id</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    Jugador</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    Nombre <span class="op">=</span> <span class="st">&#39;Cristiano&#39;</span> </span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> Apellido <span class="op">=</span> <span class="st">&#39;Ronaldo&#39;</span>;</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> EstadisticasPorJugador(</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>    IdJugador,</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>    Ano,</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>    PartidosJugados,</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>    PartidosGanados,</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>    TorneosJugados,</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>    TorneosGanados,</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>    PuntosAcumulados</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span> (@j1, <span class="dv">2024</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>,<span class="dv">0</span>)</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-14.png" alt="ss 6-14" />
+<figcaption aria-hidden="true">ss 6-14</figcaption>
+</figure>
+<p>Este comando retorna inmediatamente. No modifica ninguna de las
+tuplas que <code>t5</code> tiene adquiridas.</p>
+<p>El nivel de aislamiento de <code>t5</code> bloquea tuplas leídas
+durante la transacción. El <code>INSERT</code> en <code>t6</code> se
+permite porque no toca tuplas que <code>t5</code> tiene bloqueadas.</p>
+<p>Si <code>t6</code>, en lugar de insertar, hubiera intentado correr un
+<code>UPDATE</code> sobre alguna tupla leída por <code>t5</code>, el
+comportamiento esperado sería que <code>t6</code> quede colgada hasta
+que <code>t5</code> termine.</p>
+<h4 id="paso-6.3.3">Paso 6.3.3</h4>
+<p>A continuación el siguiente script en la sesión B finaliza
+<code>t6</code>.</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t6;</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-15.png" alt="ss 6-15" />
+<figcaption aria-hidden="true">ss 6-15</figcaption>
+</figure>
+<h4 id="paso-6.3.4">Paso 6.3.4</h4>
+<p>En la sesión A, se selecciona nuevamente la suma de partidos, y se
+culmina la transacción.</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(PartidosJugados)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador;</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t5;</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-16.png" alt="ss 6-16" />
+<figcaption aria-hidden="true">ss 6-16</figcaption>
+</figure>
+<p>El resultado obtenido es <code>246</code>.</p>
+<p>En este caso, observamos algo que parece un error de concurrencia
+non-repeatable read. Una selección de <code>sum(PartidosJugados)</code>
+sobre <code>EstadisticasPorJugador</code> fue ejecutada ambas veces en
+<code>t5</code>, y se leyeron dos resultados diferentes durante la misma
+transacción.</p>
+<p>El problema radica en la naturaleza de la función agregadora
+<code>sum()</code>. Esta suma todas las filas seleccionadas (toda la
+tabla, en nuestro caso). Esto resulta en un bloqueo teórico de toda la
+tabla, pero no previene inserts, puesto que el bloqueo sigue siendo a
+nivel tupla.</p>
+<p>Como <code>REPEATABLE READ</code> bloquea filas leídas, y no la tabla
+completa, un <code>INSERT</code> es completamente legal y permitido.</p>
+<p>Cuando <code>t5</code> vuelve a seleccionar
+<code>sum(PartidosJugados)</code>, lee nuevamente toda la tabla, y la
+nueva fila insertada en <code>t6</code> se cuela en el resultado.</p>
+<p>Este comportamiento no se corresponde a un nivel de aislamiento
+<code>SERIALIZABLE</code>, puesto que <code>t6</code> es capaz de
+ejecutar el <code>INSERT</code> aunque <code>t5</code> no hubiese
+terminado.</p>
+<h4 id="paso-6.3.5">Paso 6.3.5</h4>
+<p>Se ejecuta nuevamente el script en el paso 6.3.1, en la sesión A.</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> <span class="kw">TRANSACTION</span> <span class="kw">ISOLATION</span> <span class="kw">LEVEL</span> REPEATABLE <span class="kw">READ</span>;</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t5;</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> </span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(PartidosJugados)</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador;</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-17.png" alt="ss 6-17" />
+<figcaption aria-hidden="true">ss 6-17</figcaption>
+</figure>
+<h4 id="paso-6.3.6">Paso 6.3.6</h4>
+<p>En la sesión B, se ejecuta el siguiente script:</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t6;</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="kw">DECLARE</span> @j1 UNIQUEIDENTIFIER;</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    @j1 <span class="op">=</span> <span class="kw">Id</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    Jugador</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>    Nombre <span class="op">=</span> <span class="st">&#39;Cristiano&#39;</span> </span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> Apellido <span class="op">=</span> <span class="st">&#39;Ronaldo&#39;</span>;</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span></span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>    PartidosJugados <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>    IdJugador <span class="op">=</span> @j1 <span class="kw">AND</span> Ano <span class="op">=</span> <span class="dv">2024</span>;</span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>En este caso, la transacción <code>t6</code> queda colgada. <img
+src="ss/ss_6-18.png" alt="ss 6-18" /></p>
+<p>Esta vez, <code>t6</code> está modificando una tupla que ya fue leída
+por <code>t5</code>. Como <code>t5</code> tiene un nivel de aislamiento
+<code>REPEATABLE READ</code>, dicha tupla está bloqueada hasta que
+<code>t5</code> termine.</p>
+<h4 id="paso-6.3.7">Paso 6.3.7</h4>
+<p>En la sesión B, se ejecuta el siguiente script:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(PartidosJugados)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador;</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t5;</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>La transacción es terminada, y el <code>SELECT</code> retorna el
+mismo resultado que en el paso 6.3.5. <img src="ss/ss_6-19.png"
+alt="ss 6-19" /></p>
+<p>Inmediatamente, <code>t6</code> en la sesión B retorna. <img
+src="ss/ss_6-20.png" alt="ss 6-20" /></p>
+<h4 id="paso-6.3.8">Paso 6.3.8</h4>
+<p>Se hace <code>COMMIT</code> en la transacción <code>t6</code> en la
+sesión B.</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t6;</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-21.png" alt="ss 6-21" />
+<figcaption aria-hidden="true">ss 6-21</figcaption>
+</figure>
+<h4 id="paso-6.3.9">Paso 6.3.9</h4>
+<p>Finalmente se vuelve a ejecutar la selección de suma de partidos.</p>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(PartidosJugados)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador;</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>Las modificaciones efectuadas por la ya cerrada transacción
+<code>t6</code> en la sesión B ya son visibles. <img
+src="ss/ss_6-22.png" alt="ss 6-22" /></p>
+<h3 id="escenario-4-nivel-de-aislamiento-serializable">Escenario 4:
+Nivel de aislamiento Serializable</h3>
+<h4 id="paso-6.4.1">Paso 6.4.1</h4>
+<p>Se ejecuta el siguiente script en la sesión A.</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> <span class="kw">TRANSACTION</span> <span class="kw">ISOLATION</span> <span class="kw">LEVEL</span> <span class="kw">SERIALIZABLE</span>;</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t7;</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(PartidosJugados)</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador;</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_6-23.png" alt="ss 6-23" />
+<figcaption aria-hidden="true">ss 6-23</figcaption>
+</figure>
+<p>De esta forma se seleccionan nuevamente todos los partidos jugados.
+El resultado es <code>255</code>. Aún muestra los cambios realizados en
+el escenario anterior.</p>
+<h4 id="paso-6.4.2">Paso 6.4.2</h4>
+<p>A continuación se ejecuta en B un script equivalente al ejecutado en
+el paso 6.3.2.</p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t6;</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="kw">DECLARE</span> @j1 UNIQUEIDENTIFIER;</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>    @j1 <span class="op">=</span> <span class="kw">Id</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    Jugador</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>    Nombre <span class="op">=</span> <span class="st">&#39;Cristiano&#39;</span> </span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> Apellido <span class="op">=</span> <span class="st">&#39;Ronaldo&#39;</span>;</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> EstadisticasPorJugador(</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>    IdJugador,</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>    Ano,</span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>    PartidosJugados,</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>    PartidosGanados,</span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>    TorneosJugados,</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>    TorneosGanados,</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>    PuntosAcumulados</span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span> (@j1, <span class="dv">2024</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>,<span class="dv">0</span>)</span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>Pero en esta ocasión, la sesión queda colgando. <img
+src="ss/ss_6-24.png" alt="ss 6-24" /></p>
+<p>Como <code>t7</code> es una transacción con nivel de aislamiento
+<code>SERIALIZABLE</code>, y esta está en ejecución, bloquea la
+transacción <code>t8</code>.</p>
+<h4 id="paso-6.4.3">Paso 6.4.3</h4>
+<p>Al ejecutar el siguiente script en A:</p>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(PartidosJugados)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador;</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t7;</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>Se puede observar que la inserción que se empezó a ejecutar en
+<code>t8</code> no tuvo efectos en el resultado. Este sigue siendo
+<code>255</code>. <img src="ss/ss_6-25.png" alt="ss 6-25" /></p>
+<h4 id="paso-6.4.5">Paso 6.4.5</h4>
+<p>Tras ejecutar el paso anterior, <code>t8</code> termina
+inmediatamente. <img src="ss/ss_6-26.png" alt="ss 6-26" /></p>
+<p>Luego al ejecutar el siguiente script:</p>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t8;</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(PartidosJugados)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador;</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>La transacción <code>t8</code> termina. El nuevo <code>SELECT</code>
+de la suma muestra el efecto del <code>INSERT</code> en el paso 6.4.2;
+resultando en <code>256</code>.</p>
+<h2 id="paso-7">Paso 7</h2>
+<p>Se ejecuta el siguiente script para establecer el valor de
+<code>READ_COMMITTED_SNAPSHOT</code> en la base de datos a
+<code>ON</code>.</p>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> <span class="kw">master</span>;</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">DATABASE</span> [c06447] <span class="kw">SET</span> READ_COMMITTED_SNAPSHOT <span class="kw">ON</span>;</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> [c06447];</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<figure>
+<img src="ss/ss_7.png" alt="ss 7" />
+<figcaption aria-hidden="true">ss 7</figcaption>
+</figure>
+<h2
+id="paso-8-diferencias-en-nivel-de-aislamiento-read-committed-según-el-estado-de-read_committed_snapshot">Paso
+8: Diferencias en nivel de aislamiento <code>READ COMMITTED</code> según
+el estado de <code>READ_COMMITTED_SNAPSHOT</code></h2>
+<p>El nivel de aislamiento <code>READ COMMITTED</code> siempre evita
+<em>dirty reads</em>: una transacción no debe leer cambios que otra
+transacción todavía no ha confirmado. La diferencia cuando
+<code>READ_COMMITTED_SNAPSHOT</code> está en <code>ON</code> o en
+<code>OFF</code> radica en cómo SQL Server obtiene esos datos
+confirmados.</p>
+<p>Cuando <code>READ_COMMITTED_SNAPSHOT</code> está en <code>OFF</code>,
+<code>READ COMMITTED</code> funciona con locks. Si una transacción
+intenta leer una fila que otra transacción modificó pero todavía no ha
+confirmado, la lectura queda bloqueada hasta que la transacción que
+escribe haga <code>COMMIT</code> o <code>ROLLBACK</code>. Por eso, en el
+escenario del paso 6.2, la sesión A quedó colgada mientras la sesión B
+mantenía abierta la transacción que actualizó
+<code>PartidosJugados</code>.</p>
+<p>Cuando <code>READ_COMMITTED_SNAPSHOT</code> está en <code>ON</code>,
+<code>READ COMMITTED</code> usa versionamiento de filas. En lugar de
+esperar por el lock de escritura, la consulta lee la última versión
+confirmada de la fila al momento en que empezó la sentencia. Esto
+significa que la consulta no lee datos sucios y tampoco queda bloqueada
+por una actualización no confirmada.</p>
+<h3 id="ejemplo">Ejemplo</h3>
+<h4 id="paso-8.1">Paso 8.1</h4>
+<p>Se ejecuta el siguiente script en la sesión A.</p>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    name,</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">CASE</span> is_read_committed_snapshot_on</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">WHEN</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="st">&#39;YES&#39;</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">ELSE</span> <span class="st">&#39;NO&#39;</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">END</span> <span class="kw">AS</span> READ_COMMITTED_SNAPSHOT</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    sys.databases</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>    name <span class="op">=</span> <span class="st">&#39;c06447&#39;</span>;</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> [c06447];</span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> <span class="kw">TRANSACTION</span> <span class="kw">ISOLATION</span> <span class="kw">LEVEL</span> <span class="kw">READ</span> <span class="kw">COMMITTED</span>;</span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t9;</span>
+<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a>    e.PartidosJugados</span>
+<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador <span class="kw">AS</span> e</span>
+<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INNER</span> <span class="kw">JOIN</span> Jugador <span class="kw">AS</span> j <span class="kw">ON</span> j.<span class="kw">Id</span> <span class="op">=</span> e.IdJugador</span>
+<span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb29-31"><a href="#cb29-31" aria-hidden="true" tabindex="-1"></a>    j.Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span></span>
+<span id="cb29-32"><a href="#cb29-32" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> j.Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span></span>
+<span id="cb29-33"><a href="#cb29-33" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> e.Ano <span class="op">=</span> <span class="dv">2022</span>;</span>
+<span id="cb29-34"><a href="#cb29-34" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>Con esto se confirma que <code>READ_COMMITTED_SNAPSHOT</code> está en
+<code>ON</code>, se abre la transacción <code>t9</code> con nivel de
+aislamiento <code>READ COMMITTED</code>, y se lee el valor actual de
+<code>PartidosJugados</code>. <img src="ss/ss_8-1.png"
+alt="ss 8-1" /></p>
+<h4 id="paso-8.2">Paso 8.2</h4>
+<p>En la sesión B, se ejecuta:</p>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> [c06447];</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t10;</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>    e</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>    PartidosJugados <span class="op">=</span> PartidosJugados <span class="op">+</span> <span class="dv">10</span></span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador <span class="kw">AS</span> e</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INNER</span> <span class="kw">JOIN</span> Jugador <span class="kw">AS</span> j <span class="kw">ON</span> j.<span class="kw">Id</span> <span class="op">=</span> e.IdJugador</span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>    j.Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> j.Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span></span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> e.Ano <span class="op">=</span> <span class="dv">2022</span>;</span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>    e.PartidosJugados</span>
+<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador <span class="kw">AS</span> e</span>
+<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INNER</span> <span class="kw">JOIN</span> Jugador <span class="kw">AS</span> j <span class="kw">ON</span> j.<span class="kw">Id</span> <span class="op">=</span> e.IdJugador</span>
+<span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1"></a>    j.Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span></span>
+<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> j.Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span></span>
+<span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> e.Ano <span class="op">=</span> <span class="dv">2022</span>;</span>
+<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>La transacción <code>t10</code> actualiza la misma fila, pero no hace
+<code>COMMIT</code>. La sesión B sí puede ver su propio cambio dentro de
+la transacción. <img src="ss/ss_8-2.png" alt="ss 8-2" /></p>
+<h4 id="paso-8.3">Paso 8.3</h4>
+<p>Luego, en la sesión A, se vuelve a consultar la misma fila.</p>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    e.PartidosJugados</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador <span class="kw">AS</span> e</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INNER</span> <span class="kw">JOIN</span> Jugador <span class="kw">AS</span> j <span class="kw">ON</span> j.<span class="kw">Id</span> <span class="op">=</span> e.IdJugador</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    j.Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> j.Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> e.Ano <span class="op">=</span> <span class="dv">2022</span>;</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>A diferencia del paso 6.2, la consulta no queda colgando. Como
+<code>READ_COMMITTED_SNAPSHOT</code> está en <code>ON</code>, se lee la
+última versión confirmada de la fila. <img src="ss/ss_8-3.png"
+alt="ss 8-3" /></p>
+<p>Nótese como la sesión A ve el resultado <code>35</code>, mientras que
+B ve <code>45</code>.</p>
+<h4 id="paso-8.4">Paso 8.4</h4>
+<p>En la sesión B se hace <code>COMMIT</code> en la transacción.</p>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t10;</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>De esta forma, el cambio hecho por <code>t10</code> queda
+confirmado.</p>
+<h4 id="paso-8.5">Paso 8.5</h4>
+<p>Se consulta nuevamente desde la sesión A.</p>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    e.PartidosJugados</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador <span class="kw">AS</span> e</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INNER</span> <span class="kw">JOIN</span> Jugador <span class="kw">AS</span> j <span class="kw">ON</span> j.<span class="kw">Id</span> <span class="op">=</span> e.IdJugador</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>    j.Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> j.Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> e.Ano <span class="op">=</span> <span class="dv">2022</span>;</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t9;</span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>El resultado corresponde al valor confirmado de la fila. Ahora la
+sesión A sí puede ver el cambio de B. <img src="ss/ss_8-5.png"
+alt="ss 8-5" /></p>
+<h2 id="paso-9-nivel-de-aislamiento-snapshot">Paso 9: Nivel de
+aislamiento <code>SNAPSHOT</code></h2>
+<p>El nivel de aislamiento <code>SNAPSHOT</code> usa versionamiento de
+filas para que una transacción trabaje con un <em>snapshot</em>
+consistente de los datos. Este <em>snapshot</em> se toma al momento en
+que empieza la transacción, no cada vez que se ejecuta una consulta. Por
+eso, las lecturas hechas dentro de la misma transacción siguen viendo
+los mismos valores aunque otra sesión confirme cambios después.</p>
+<p>Esto evita <em>dirty reads</em>, <em>non-repeatable reads</em> y
+<em>phantom reads</em> dentro de la transacción. Además, al igual que
+<code>READ COMMITTED</code> con <code>READ_COMMITTED_SNAPSHOT</code> en
+<code>ON</code>, las lecturas no quedan bloqueadas por escrituras no
+confirmadas y las escrituras no quedan bloqueadas por esas lecturas.</p>
+<p>La diferencia principal con <code>READ COMMITTED</code> cuando
+<code>READ_COMMITTED_SNAPSHOT</code> está en <code>ON</code> es el
+alcance de la versión leída. Con <code>READ COMMITTED</code>, cada
+sentencia lee la última versión confirmada al momento en que empieza esa
+sentencia. En cambio, con <code>SNAPSHOT</code>, toda la transacción lee
+la versión confirmada que existía al momento en que empezó la
+transacción. Por eso, en el paso 8 la sesión A pudo ver el cambio de B
+después del <code>COMMIT</code>; en <code>SNAPSHOT</code>, la sesión A
+sigue viendo el valor anterior hasta que termina su transacción.</p>
+<p>También hay una diferencia al escribir. En <code>SNAPSHOT</code>, si
+una transacción intenta modificar una fila que otra transacción cambió y
+confirmó después de que empezó la fotografía, SQL Server detecta un
+conflicto de actualización y cancela la operación. Esto protege la
+consistencia de la fotografía transaccional.</p>
+<h3 id="ejemplo-1">Ejemplo</h3>
+<h4 id="paso-9.1">Paso 9.1</h4>
+<p>Se ejecuta el siguiente script en la sesión A.</p>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> <span class="kw">master</span>;</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">DATABASE</span> [c06447] <span class="kw">SET</span> ALLOW_SNAPSHOT_ISOLATION <span class="kw">ON</span>;</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>    name,</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>    snapshot_isolation_state_desc,</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">CASE</span> is_read_committed_snapshot_on</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">WHEN</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="st">&#39;YES&#39;</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">ELSE</span> <span class="st">&#39;NO&#39;</span></span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">END</span> <span class="kw">AS</span> READ_COMMITTED_SNAPSHOT</span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>    sys.databases</span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a>    name <span class="op">=</span> <span class="st">&#39;c06447&#39;</span>;</span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> [c06447];</span>
+<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb34-22"><a href="#cb34-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;</span>
+<span id="cb34-24"><a href="#cb34-24" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb34-25"><a href="#cb34-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-26"><a href="#cb34-26" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> <span class="kw">TRANSACTION</span> <span class="kw">ISOLATION</span> <span class="kw">LEVEL</span> <span class="kw">SNAPSHOT</span>;</span>
+<span id="cb34-27"><a href="#cb34-27" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb34-28"><a href="#cb34-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-29"><a href="#cb34-29" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t11;</span>
+<span id="cb34-30"><a href="#cb34-30" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb34-31"><a href="#cb34-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-32"><a href="#cb34-32" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb34-33"><a href="#cb34-33" aria-hidden="true" tabindex="-1"></a>    e.PartidosJugados</span>
+<span id="cb34-34"><a href="#cb34-34" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb34-35"><a href="#cb34-35" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador <span class="kw">AS</span> e</span>
+<span id="cb34-36"><a href="#cb34-36" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INNER</span> <span class="kw">JOIN</span> Jugador <span class="kw">AS</span> j <span class="kw">ON</span> j.<span class="kw">Id</span> <span class="op">=</span> e.IdJugador</span>
+<span id="cb34-37"><a href="#cb34-37" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb34-38"><a href="#cb34-38" aria-hidden="true" tabindex="-1"></a>    j.Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span></span>
+<span id="cb34-39"><a href="#cb34-39" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> j.Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span></span>
+<span id="cb34-40"><a href="#cb34-40" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> e.Ano <span class="op">=</span> <span class="dv">2022</span>;</span>
+<span id="cb34-41"><a href="#cb34-41" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>Con esto se habilita <code>SNAPSHOT</code> en la base de datos, se
+abre la transacción <code>t11</code> con nivel de aislamiento
+<code>SNAPSHOT</code>, y se lee el valor actual de
+<code>PartidosJugados</code>. <img src="ss/ss_9-1.png"
+alt="ss 9-1" /></p>
+<p>El resultado es <code>45</code>.</p>
+<h4 id="paso-9.2">Paso 9.2</h4>
+<p>En la sesión B, se ejecuta:</p>
+<div class="sourceCode" id="cb35"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> [c06447];</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> implicit_transactions <span class="kw">OFF</span>;</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span> <span class="kw">TRANSACTION</span> t12;</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>    e</span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span></span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a>    PartidosJugados <span class="op">=</span> PartidosJugados <span class="op">+</span> <span class="dv">10</span></span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador <span class="kw">AS</span> e</span>
+<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INNER</span> <span class="kw">JOIN</span> Jugador <span class="kw">AS</span> j <span class="kw">ON</span> j.<span class="kw">Id</span> <span class="op">=</span> e.IdJugador</span>
+<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a>    j.Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span></span>
+<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> j.Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span></span>
+<span id="cb35-20"><a href="#cb35-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> e.Ano <span class="op">=</span> <span class="dv">2022</span>;</span>
+<span id="cb35-21"><a href="#cb35-21" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb35-22"><a href="#cb35-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-23"><a href="#cb35-23" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb35-24"><a href="#cb35-24" aria-hidden="true" tabindex="-1"></a>    e.PartidosJugados</span>
+<span id="cb35-25"><a href="#cb35-25" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb35-26"><a href="#cb35-26" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador <span class="kw">AS</span> e</span>
+<span id="cb35-27"><a href="#cb35-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INNER</span> <span class="kw">JOIN</span> Jugador <span class="kw">AS</span> j <span class="kw">ON</span> j.<span class="kw">Id</span> <span class="op">=</span> e.IdJugador</span>
+<span id="cb35-28"><a href="#cb35-28" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb35-29"><a href="#cb35-29" aria-hidden="true" tabindex="-1"></a>    j.Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span></span>
+<span id="cb35-30"><a href="#cb35-30" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> j.Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span></span>
+<span id="cb35-31"><a href="#cb35-31" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> e.Ano <span class="op">=</span> <span class="dv">2022</span>;</span>
+<span id="cb35-32"><a href="#cb35-32" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>La transacción <code>t12</code> actualiza la misma fila, pero todavía
+no hace <code>COMMIT</code>. La sesión B sí puede ver su propio cambio
+dentro de la transacción. <img src="ss/ss_9-2.png" alt="ss 9-2" /></p>
+<p>El resultado es <code>55</code>, luego de los cambios en esta
+sesión.</p>
+<h4 id="paso-9.3">Paso 9.3</h4>
+<p>Luego, en la sesión A, se vuelve a consultar la misma fila.</p>
+<div class="sourceCode" id="cb36"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    e.PartidosJugados</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador <span class="kw">AS</span> e</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INNER</span> <span class="kw">JOIN</span> Jugador <span class="kw">AS</span> j <span class="kw">ON</span> j.<span class="kw">Id</span> <span class="op">=</span> e.IdJugador</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>    j.Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> j.Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> e.Ano <span class="op">=</span> <span class="dv">2022</span>;</span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>La consulta no queda colgando porque <code>SNAPSHOT</code> usa
+versionamiento de filas. La sesión A sigue viendo el valor que existía
+cuando empezó <code>t11</code>, aunque B ya modificó la fila dentro de
+<code>t12</code>. <img src="ss/ss_9-3.png" alt="ss 9-3" /></p>
+<p>El resultado se mantiene en <code>45</code>.</p>
+<h4 id="paso-9.4">Paso 9.4</h4>
+<p>En la sesión B, se hace <code>COMMIT</code> en la transacción
+<code>t12</code>.</p>
+<div class="sourceCode" id="cb37"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t12;</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>De esta forma, el cambio hecho por <code>t12</code> queda confirmado.
+<img src="ss/ss_9-4.png" alt="ss 9-4" /></p>
+<h4 id="paso-9.5">Paso 9.5</h4>
+<p>Se consulta nuevamente desde la sesión A.</p>
+<div class="sourceCode" id="cb38"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    e.PartidosJugados</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador <span class="kw">AS</span> e</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INNER</span> <span class="kw">JOIN</span> Jugador <span class="kw">AS</span> j <span class="kw">ON</span> j.<span class="kw">Id</span> <span class="op">=</span> e.IdJugador</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>    j.Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> j.Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> e.Ano <span class="op">=</span> <span class="dv">2022</span>;</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>A diferencia de <code>READ COMMITTED</code> con
+<code>READ_COMMITTED_SNAPSHOT</code> en <code>ON</code>, la sesión A
+todavía no ve el cambio confirmado por B. Como <code>t11</code> está en
+<code>SNAPSHOT</code>, conserva la fotografía de datos tomada al iniciar
+la transacción. <img src="ss/ss_9-5.png" alt="ss 9-5" /></p>
+<p>El resultado se mantiene en <code>45</code>.</p>
+<h4 id="paso-9.6">Paso 9.6</h4>
+<p>Finalmente se termina la transacción de la sesión A y se consulta
+otra vez.</p>
+<div class="sourceCode" id="cb39"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span> <span class="kw">TRANSACTION</span> t11;</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>GO</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    e.PartidosJugados</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>    EstadisticasPorJugador <span class="kw">AS</span> e</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INNER</span> <span class="kw">JOIN</span> Jugador <span class="kw">AS</span> j <span class="kw">ON</span> j.<span class="kw">Id</span> <span class="op">=</span> e.IdJugador</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>    j.Nombre <span class="op">=</span> <span class="st">&#39;Leonel&#39;</span></span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> j.Apellido <span class="op">=</span> <span class="st">&#39;Messi&#39;</span></span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> e.Ano <span class="op">=</span> <span class="dv">2022</span>;</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>GO</span></code></pre></div>
+<p>Después del <code>COMMIT</code>, la siguiente consulta ya pertenece a
+una nueva transacción de una sola sentencia. Por eso ahora sí se lee el
+valor confirmado por la sesión B. <img src="ss/ss_9-6.png"
+alt="ss 9-6" /></p>
+</body>
+</html>
