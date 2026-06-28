@@ -286,3 +286,125 @@ La transacción `t8` termina. El nuevo `SELECT` de la suma muestra el efecto del
 
 ## Paso 7
 
+Se ejecuta el siguiente script para establecer el valor de `READ_COMMITTED_SNAPSHOT` en la base de datos a `ON`.
+{{script 7}}
+{{ss 7}}
+
+## Paso 8: Diferencias en nivel de aislamiento `READ COMMITTED` según el estado de `READ_COMMITTED_SNAPSHOT`
+
+El nivel de aislamiento `READ COMMITTED` siempre evita *dirty reads*: una transacción no debe leer cambios que otra transacción todavía no ha commiteado. La diferencia cuando `READ_COMMITTED_SNAPSHOT` está en `ON` o en `OFF` radica en cómo SQL Server obtiene esos datos confirmados.
+
+Cuando `READ_COMMITTED_SNAPSHOT` está en `OFF`, `READ COMMITTED` funciona con locks. Si una transacción intenta leer una fila que otra transacción modificó pero todavía no ha confirmado, la lectura queda bloqueada hasta que la transacción que escribe haga `COMMIT` o `ROLLBACK`. Por eso, en el escenario del paso 6.2, la sesión A quedó colgada mientras la sesión B mantenía abierta la transacción que actualizó `PartidosJugados`.
+
+Cuando `READ_COMMITTED_SNAPSHOT` está en `ON`, `READ COMMITTED` usa versionamiento de filas. En lugar de esperar por el lock de escritura, la consulta lee la última versión confirmada de la fila al momento en que empezó la sentencia. Esto significa que la consulta no lee datos sucios y tampoco queda bloqueada por una actualización no confirmada.
+
+### Ejemplo
+
+#### Paso 8.1
+
+Se ejecuta el siguiente script en la sesión A.
+{{script 8.1.a}}
+
+Con esto se confirma que `READ_COMMITTED_SNAPSHOT` está en `ON`, se abre la transacción `t9` con nivel de aislamiento `READ COMMITTED`, y se lee el valor actual de `PartidosJugados`.
+{{ss 8-1}}
+
+#### Paso 8.2
+
+En la sesión B, se ejecuta:
+{{script 8.2.b}}
+
+La transacción `t10` actualiza la misma fila, pero no hace `COMMIT`. La sesión B sí puede ver su propio cambio dentro de la transacción.
+{{ss 8-2}}
+
+#### Paso 8.3
+
+Luego, en la sesión A, se vuelve a consultar la misma fila.
+{{script 8.3.a}}
+
+A diferencia del paso 6.2, la consulta no queda colgando. Como `READ_COMMITTED_SNAPSHOT` está en `ON`, se lee la última versión confirmada de la fila.
+{{ss 8-3}}
+
+Nótese como la sesión A ve el resultado `35`, mientras que B ve `45`.
+
+#### Paso 8.4
+
+En la sesión B se commitea la transacción.
+{{script 8.4.b}}
+
+De esta forma, el cambio hecho por `t10` queda confirmado.
+
+#### Paso 8.5
+
+Se consulta nuevamente desde la sesión A.
+{{script 8.5.a}}
+
+El resultado corresponde al valor confirmado de la fila. Ahora la sessión A sí puede ver el cambio de B.
+{{ss 8-5}}
+
+## Paso 9: Nivel de aislamiento `SNAPSHOT`
+
+El nivel de aislamiento `SNAPSHOT` usa versionamiento de filas para que una transacción trabaje con un *snapshot* consistente de los datos. Este *snapshot* se toma al momento en que empieza la transacción, no cada vez que se ejecuta una consulta. Por eso, las lecturas hechas dentro de la misma transacción siguen viendo los mismos valores aunque otra sesión confirme cambios después.
+
+Esto evita *dirty reads*, *non repeatable reads* y *phantom reads* dentro de la transacción. Además, al igual que `READ COMMITTED` con `READ_COMMITTED_SNAPSHOT` en `ON`, las lecturas no quedan bloqueadas por escrituras no confirmadas y las escrituras no quedan bloqueadas por esas lecturas.
+
+La diferencia principal con `READ COMMITTED` cuando `READ_COMMITTED_SNAPSHOT` está en `ON` es el alcance de la versión leída. Con `READ COMMITTED`, cada sentencia lee la última versión confirmada al momento en que empieza esa sentencia. En cambio, con `SNAPSHOT`, toda la transacción lee la versión confirmada que existía al momento en que empezó la transacción. Por eso, en el paso 8 la sesión A pudo ver el cambio de B después del `COMMIT`; en `SNAPSHOT`, la sesión A sigue viendo el valor anterior hasta que termina su transacción.
+
+También hay una diferencia al escribir. En `SNAPSHOT`, si una transacción intenta modificar una fila que otra transacción cambió y confirmó después de que empezó la fotografía, SQL Server detecta un conflicto de actualización y cancela la operación. Esto protege la consistencia de la fotografía transaccional.
+
+### Ejemplo
+
+#### Paso 9.1
+
+Se ejecuta el siguiente script en la sesión A.
+{{script 9.1.a}}
+
+Con esto se habilita `SNAPSHOT` en la base de datos, se abre la transacción `t11` con nivel de aislamiento `SNAPSHOT`, y se lee el valor actual de `PartidosJugados`.
+{{ss 9-1}}
+
+El resultado es `45`.
+
+#### Paso 9.2
+
+En la sesión B, se ejecuta:
+{{script 9.2.b}}
+
+La transacción `t12` actualiza la misma fila, pero todavía no hace `COMMIT`. La sesión B sí puede ver su propio cambio dentro de la transacción.
+{{ss 9-2}}
+
+El resultado es `55`, luego de los cambios en esta seción.
+
+#### Paso 9.3
+
+Luego, en la sesión A, se vuelve a consultar la misma fila.
+{{script 9.3.a}}
+
+La consulta no queda colgando porque `SNAPSHOT` usa versionamiento de filas. La sesión A sigue viendo el valor que existía cuando empezó `t11`, aunque B ya modificó la fila dentro de `t12`.
+{{ss 9-3}}
+
+El resultado se mantiene en `45`.
+
+#### Paso 9.4
+
+En la sesión B, se commitea la transacción `t12`.
+{{script 9.4.b}}
+
+De esta forma, el cambio hecho por `t12` queda confirmado.
+{{ss 9-4}}
+
+#### Paso 9.5
+
+Se consulta nuevamente desde la sesión A.
+{{script 9.5.a}}
+
+A diferencia de `READ COMMITTED` con `READ_COMMITTED_SNAPSHOT` en `ON`, la sesión A todavía no ve el cambio confirmado por B. Como `t11` está en `SNAPSHOT`, conserva la fotografía de datos tomada al iniciar la transacción.
+{{ss 9-5}}
+
+El resultado se mantiene en `45`.
+
+#### Paso 9.6
+
+Finalmente se termina la transacción de la sesión A y se consulta otra vez.
+{{script 9.6.a}}
+
+Después del `COMMIT`, la siguiente consulta ya pertenece a una nueva transacción de una sola sentencia. Por eso ahora sí se lee el valor confirmado por la sesión B.
+{{ss 9-6}}

@@ -413,3 +413,224 @@ GO
 
 USE [c06447];
 GO
+
+-- 8.1.a
+SELECT
+    name,
+    CASE is_read_committed_snapshot_on
+        WHEN 1 THEN 'YES'
+        ELSE 'NO'
+    END AS READ_COMMITTED_SNAPSHOT
+FROM
+    sys.databases
+WHERE
+    name = 'c06447';
+GO
+
+USE [c06447];
+GO
+
+SET implicit_transactions OFF;
+GO
+
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+GO
+
+BEGIN TRANSACTION t9;
+GO
+
+SELECT
+    e.PartidosJugados
+FROM
+    EstadisticasPorJugador AS e
+    INNER JOIN Jugador AS j ON j.Id = e.IdJugador
+WHERE
+    j.Nombre = 'Leonel'
+    AND j.Apellido = 'Messi'
+    AND e.Ano = 2022;
+GO
+
+-- 8.2.b
+USE [c06447];
+GO
+
+SET implicit_transactions OFF;
+GO
+
+BEGIN TRANSACTION t10;
+GO
+
+UPDATE
+    e
+SET
+    PartidosJugados = PartidosJugados + 10
+FROM
+    EstadisticasPorJugador AS e
+    INNER JOIN Jugador AS j ON j.Id = e.IdJugador
+WHERE
+    j.Nombre = 'Leonel'
+    AND j.Apellido = 'Messi'
+    AND e.Ano = 2022;
+GO
+
+SELECT
+    e.PartidosJugados
+FROM
+    EstadisticasPorJugador AS e
+    INNER JOIN Jugador AS j ON j.Id = e.IdJugador
+WHERE
+    j.Nombre = 'Leonel'
+    AND j.Apellido = 'Messi'
+    AND e.Ano = 2022;
+GO
+
+-- 8.3.a
+SELECT
+    e.PartidosJugados
+FROM
+    EstadisticasPorJugador AS e
+    INNER JOIN Jugador AS j ON j.Id = e.IdJugador
+WHERE
+    j.Nombre = 'Leonel'
+    AND j.Apellido = 'Messi'
+    AND e.Ano = 2022;
+GO
+
+-- 8.4.b
+COMMIT TRANSACTION t10;
+GO
+
+-- 8.5.a
+SELECT
+    e.PartidosJugados
+FROM
+    EstadisticasPorJugador AS e
+    INNER JOIN Jugador AS j ON j.Id = e.IdJugador
+WHERE
+    j.Nombre = 'Leonel'
+    AND j.Apellido = 'Messi'
+    AND e.Ano = 2022;
+GO
+
+COMMIT TRANSACTION t9;
+GO
+
+-- 9.1.a
+USE master;
+GO
+
+ALTER DATABASE [c06447] SET ALLOW_SNAPSHOT_ISOLATION ON;
+GO
+
+SELECT
+    name,
+    snapshot_isolation_state_desc,
+    CASE is_read_committed_snapshot_on
+        WHEN 1 THEN 'YES'
+        ELSE 'NO'
+    END AS READ_COMMITTED_SNAPSHOT
+FROM
+    sys.databases
+WHERE
+    name = 'c06447';
+GO
+
+USE [c06447];
+GO
+
+SET implicit_transactions OFF;
+GO
+
+SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+GO
+
+BEGIN TRANSACTION t11;
+GO
+
+SELECT
+    e.PartidosJugados
+FROM
+    EstadisticasPorJugador AS e
+    INNER JOIN Jugador AS j ON j.Id = e.IdJugador
+WHERE
+    j.Nombre = 'Leonel'
+    AND j.Apellido = 'Messi'
+    AND e.Ano = 2022;
+GO
+
+-- 9.2.b
+USE [c06447];
+GO
+
+SET implicit_transactions OFF;
+GO
+
+BEGIN TRANSACTION t12;
+GO
+
+UPDATE
+    e
+SET
+    PartidosJugados = PartidosJugados + 10
+FROM
+    EstadisticasPorJugador AS e
+    INNER JOIN Jugador AS j ON j.Id = e.IdJugador
+WHERE
+    j.Nombre = 'Leonel'
+    AND j.Apellido = 'Messi'
+    AND e.Ano = 2022;
+GO
+
+SELECT
+    e.PartidosJugados
+FROM
+    EstadisticasPorJugador AS e
+    INNER JOIN Jugador AS j ON j.Id = e.IdJugador
+WHERE
+    j.Nombre = 'Leonel'
+    AND j.Apellido = 'Messi'
+    AND e.Ano = 2022;
+GO
+
+-- 9.3.a
+SELECT
+    e.PartidosJugados
+FROM
+    EstadisticasPorJugador AS e
+    INNER JOIN Jugador AS j ON j.Id = e.IdJugador
+WHERE
+    j.Nombre = 'Leonel'
+    AND j.Apellido = 'Messi'
+    AND e.Ano = 2022;
+GO
+
+-- 9.4.b
+COMMIT TRANSACTION t12;
+GO
+
+-- 9.5.a
+SELECT
+    e.PartidosJugados
+FROM
+    EstadisticasPorJugador AS e
+    INNER JOIN Jugador AS j ON j.Id = e.IdJugador
+WHERE
+    j.Nombre = 'Leonel'
+    AND j.Apellido = 'Messi'
+    AND e.Ano = 2022;
+GO
+
+-- 9.6.a
+COMMIT TRANSACTION t11;
+GO
+
+SELECT
+    e.PartidosJugados
+FROM
+    EstadisticasPorJugador AS e
+    INNER JOIN Jugador AS j ON j.Id = e.IdJugador
+WHERE
+    j.Nombre = 'Leonel'
+    AND j.Apellido = 'Messi'
+    AND e.Ano = 2022;
+GO
